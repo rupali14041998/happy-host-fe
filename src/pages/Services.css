@@ -1,0 +1,100 @@
+.services-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  
+  /* Header */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #0d3b66;
+    color: white;
+    padding: 1rem 2rem;
+  }
+  
+  .header .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+  
+  .header nav a {
+    color: white;
+    margin: 0 1rem;
+    text-decoration: none;
+  }
+  
+  .header nav a.active {
+    border-bottom: 2px solid #f4d35e;
+  }
+  
+  .user-section {
+    display: flex;
+    align-items: center;
+  }
+  
+  .profile-pic {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 0.5rem;
+  }
+  
+  .bell {
+    margin-left: 1rem;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  
+  /* Services List Vertical */
+  .services-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 2rem 5%;
+    background-color: #f9f9f9;
+  }
+  
+  /* Individual Card */
+  .service-card {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.15);
+  }
+  
+  .service-info h2 {
+    font-size: 1.8rem;
+    color: #0d3b66;
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+  
+  .service-info p {
+    font-size: 1rem;
+    color: #333;
+    line-height: 1.8;
+    text-align: justify;
+  }
+  
+  /* Footer */
+  .footer {
+    background-color: #0d3b66;
+    color: white;
+    text-align: center;
+    padding: 2rem 1rem;
+    margin-top: auto;
+    font-size: 0.95rem;
+  }
+  
+  .footer a {
+    color: #f4d35e;
+    text-decoration: underline;
+  }

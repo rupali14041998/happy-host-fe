@@ -1,10 +1,10 @@
 // src/pages/Home.js
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom'; // Added useNavigate for redirect
+import { Link, useNavigate } from 'react-router-dom';
 import './Home.css';
 
 const Home = () => {
-  const navigate = useNavigate(); // for redirecting
+  const navigate = useNavigate();
   const [user, setUser] = useState(null);
 
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -13,17 +13,17 @@ const Home = () => {
   const [unreadCount, setUnreadCount] = useState(0);
   const [bookingInProgress, setBookingInProgress] = useState(false);
 
-  // Load user on mount and redirect if not found
+  // Load user
   useEffect(() => {
     const storedUser = localStorage.getItem('user');
     if (!storedUser) {
-      navigate('/'); // redirect to login if no user
+      navigate('/');
     } else {
       setUser(JSON.parse(storedUser));
     }
   }, [navigate]);
 
-  // Load bookings and unreadCount only if user is loaded
+  // Load bookings
   useEffect(() => {
     if (user?.email) {
       fetch(`http://localhost:8090/api/bookings/getAllBookings/${user.email}`)
@@ -31,18 +31,15 @@ const Home = () => {
         .then(data => {
           setBookings(data);
 
-          // Filter active bookings: only BOOKED or RESCHEDULED
           const activeBookings = data.filter(
             (b) => b.status === 'BOOKED' || b.status === 'RESCHEDULED'
           );
           setBookingInProgress(activeBookings.length > 0);
 
-          // Set unreadCount only for active bookings (BOOKED/RESCHEDULED)
           const activeCount = activeBookings.length;
-
           const storedUnread = localStorage.getItem('unreadCount');
+
           if (storedUnread !== null) {
-            // But ensure unread count never exceeds active bookings count
             const storedCount = Number(storedUnread);
             setUnreadCount(storedCount > activeCount ? activeCount : storedCount);
             localStorage.setItem('unreadCount', storedCount > activeCount ? activeCount : storedCount);
@@ -55,27 +52,22 @@ const Home = () => {
     }
   }, [user?.email]);
 
-  // If user is not loaded yet, don't render anything
-  if (!user) {
-    return null; // or a loading spinner if you want
-  }
+  if (!user) return null;
 
-  const toggleDropdown = () => {
-    setDropdownOpen(!dropdownOpen);
-  };
+  const toggleDropdown = () => setDropdownOpen(!dropdownOpen);
 
   const toggleNotifications = () => {
     setNotificationsOpen(!notificationsOpen);
     if (unreadCount > 0) {
-      setUnreadCount(0); // reset count on open
+      setUnreadCount(0);
       localStorage.setItem('unreadCount', 0);
     }
   };
 
   const handleLogout = () => {
     localStorage.removeItem('user');
-    localStorage.removeItem('unreadCount'); // clear unread count on logout
-    navigate('/'); // use navigate instead of window.location.href
+    localStorage.removeItem('unreadCount');
+    navigate('/');
   };
 
   const clearNotifications = () => {
@@ -84,8 +76,6 @@ const Home = () => {
     localStorage.setItem('unreadCount', 0);
   };
 
-  // ... rest of your code remains exactly the same below this line ...
-  
   const upcomingEvents = [
     {
       id: 1,
@@ -135,8 +125,6 @@ const Home = () => {
         setBookings((prev) => [...prev, newBooking]);
         setBookingInProgress(true);
         alert('Booking successful!');
-
-        // Update unread count + localStorage for active bookings only
         const newCount = unreadCount + 1;
         setUnreadCount(newCount);
         localStorage.setItem('unreadCount', newCount);
@@ -161,13 +149,12 @@ const Home = () => {
           prev.map((b) => (b.id === id ? updated : b))
         );
 
-        // Update bookingInProgress based on updated bookings (only BOOKED/RESCHEDULED)
         const activeBookings = bookings
           .map(b => (b.id === id ? updated : b))
           .filter((b) => b.status === 'BOOKED' || b.status === 'RESCHEDULED');
+
         setBookingInProgress(activeBookings.length > 0);
 
-        // Update unread count accordingly
         const activeCount = activeBookings.length;
         setUnreadCount(activeCount);
         localStorage.setItem('unreadCount', activeCount);
@@ -175,7 +162,6 @@ const Home = () => {
       .catch(() => alert('Failed to update booking. Please try again.'));
   };
 
-  // Filter bookings to show in notifications panel: only BOOKED or RESCHEDULED
   const visibleBookings = bookings.filter(
     (booking) => booking.status === 'BOOKED' || booking.status === 'RESCHEDULED'
   );
@@ -188,8 +174,16 @@ const Home = () => {
 
         <ul className="nav-links">
           <li><Link to="/home" className="link">Home</Link></li>
-          <li><Link to="/services" className="link">Services</Link></li>
-          <li><Link to="/about" className="link">About Us</Link></li>
+          <li><Link to="/services" state={{ user, notifications: visibleBookings }} className="link">Services</Link></li>
+          <li>
+            <Link
+              to="/about"
+              state={{ user, notifications: visibleBookings }}
+              className="link"
+            >
+              About Us
+            </Link>
+          </li>
         </ul>
 
         <div className="profile" onClick={toggleDropdown}>
@@ -200,7 +194,6 @@ const Home = () => {
           />
           <span className="profile-name">{user.firstName || user.email}</span>
 
-          {/* Dropdown */}
           {dropdownOpen && (
             <div className="dropdown">
               <Link to="/myaccount" className="dropdown-item">My Account</Link>
@@ -261,7 +254,6 @@ const Home = () => {
       <div className="body">
         <h1>Welcome to HappyHost, {user.firstName} {user.lastName}!</h1>
 
-        {/* Upcoming Events Section */}
         <h2 className="animated-title">✨ Upcoming Yoga Events ✨</h2>
         <div className="events-grid">
           {upcomingEvents.map((event) => (
@@ -290,7 +282,7 @@ const Home = () => {
         <div className="footer-content">
           <p>© {new Date().getFullYear()} HappyHost. All Rights Reserved.</p>
           <p>
-            Visit our <Link to="/about">About Us</Link> page to learn more about our mission, team, and values.
+            Visit our <Link to="/about" state={{ user, notifications: visibleBookings }}>About Us</Link> page to learn more.
           </p>
         </div>
       </footer>

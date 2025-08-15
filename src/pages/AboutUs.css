@@ -1,0 +1,267 @@
+.aboutus-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Arial', sans-serif;
+  }
+  
+  /* Navigation */
+  .top-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #0d3b66;
+    color: white;
+    padding: 1rem 2rem;
+  }
+  
+  .top-navbar .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+  
+  .nav-links a {
+    color: white;
+    margin: 0 1rem;
+    text-decoration: none;
+  }
+  
+  .nav-links a:hover {
+    border-bottom: 2px solid #f4d35e;
+  }
+  
+  .user-section {
+    display: flex;
+    align-items: center;
+  }
+  
+  .notification-icon {
+    position: relative;
+    margin-right: 1rem;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  
+  .notification-badge {
+    position: absolute;
+    top: -6px;
+    right: -8px;
+    background-color: #f4d35e;
+    color: #0d3b66;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 0.75rem;
+    font-weight: bold;
+  }
+  
+  .user-dropdown {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+  }
+  
+  .user-icon {
+    font-size: 1.6rem;
+    margin-right: 0.5rem;
+  }
+  
+  .dropdown-menu {
+    position: absolute;
+    top: 120%;
+    right: 0;
+    background-color: white;
+    color: #0d3b66;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding: 0.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .dropdown-menu a {
+    color: #0d3b66;
+    margin: 0.3rem 0;
+    text-decoration: none;
+  }
+  
+  .dropdown-menu a:hover {
+    color: #f4d35e;
+  }
+  
+  /* About Section */
+  .about-section {
+    text-align: center;
+    padding: 3rem 5%;
+    position: relative;
+    background: linear-gradient(135deg, #f4d35e 0%, #f0a500 100%);
+    color: #0d3b66;
+    border-radius: 20px;
+    margin: 2rem 5%;
+    overflow: hidden;
+  }
+  
+  .about-section h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .about-section p {
+    font-size: 1rem;
+    line-height: 1.8;
+    margin: 1rem 0;
+  }
+  
+  /* Decorative shapes with animation */
+  .about-decor {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    margin-top: 2rem;
+  }
+  
+  .decor-circle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: floatCircle 6s ease-in-out infinite alternate;
+  }
+  
+  .circle1 {
+    width: 150px;
+    height: 150px;
+    background: #ffffff;
+    top: -40px;
+    left: -40px;
+    animation-delay: 0s;
+  }
+  
+  .circle2 {
+    width: 200px;
+    height: 200px;
+    background: #0d3b66;
+    bottom: -60px;
+    right: -60px;
+    animation-delay: 2s;
+  }
+  
+  .decor-wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50% 50% 0 0;
+    animation: waveMove 8s ease-in-out infinite alternate;
+  }
+  
+  /* Animations */
+  @keyframes floatCircle {
+    0% { transform: translateY(0) translateX(0) rotate(0deg); }
+    50% { transform: translateY(-20px) translateX(10px) rotate(15deg); }
+    100% { transform: translateY(0) translateX(0) rotate(0deg); }
+  }
+  
+  @keyframes waveMove {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+  }
+  
+  /* Review Form */
+  .review-section {
+    padding: 2rem 5%;
+    background: #f9f9f9;
+    border-radius: 20px;
+    margin: 2rem 5%;
+  }
+  
+  .review-section h2 {
+    margin-bottom: 1rem;
+    color: #0d3b66;
+  }
+  
+  .review-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+  
+  .review-form input,
+  .review-form textarea {
+    width: 100%;
+    padding: 0.6rem 1rem;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+  }
+  
+  .review-form textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+  
+  .review-form button {
+    padding: 0.8rem 1.5rem;
+    background-color: #0d3b66;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  
+  .review-form button:hover {
+    background-color: #f4d35e;
+    color: #0d3b66;
+  }
+  
+  /* Reviews List */
+  .reviews-list {
+    padding: 2rem 5%;
+    margin: 2rem 5%;
+  }
+  
+  .review-card {
+    background: white;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    box-shadow: 0px 2px 8px rgba(0,0,0,0.08);
+  }
+  
+  .review-card h3 {
+    margin-bottom: 0.5rem;
+    color: #0d3b66;
+  }
+  
+  .delete-btn {
+    padding: 0.4rem 0.8rem;
+    background-color: #e63946;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 0.5rem;
+  }
+  
+  .delete-btn:hover {
+    background-color: #d62828;
+  }
+  
+  /* Footer */
+  .footer {
+    background-color: #0d3b66;
+    color: white;
+    text-align: center;
+    padding: 2rem 1rem;
+    margin-top: auto;
+    font-size: 0.95rem;
+  }
+  
+  .footer a {
+    color: #f4d35e;
+    text-decoration: underline;
+  }
